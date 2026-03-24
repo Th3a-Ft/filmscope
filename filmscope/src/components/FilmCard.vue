@@ -5,6 +5,8 @@
       <h2>{{ title }}</h2>
       <p>{{ year }}</p>
       <p>{{ rating }}</p>
+      <button @click="addToFavorite">Add to fav</button>
+
     </div>
   </div>
 </template>
@@ -17,25 +19,36 @@ const props = defineProps({
   url_img: {type: String, required: true},
 })
 
+const emit=defineEmits(["addToFav"]);
+
+function addToFavorite() {
+  console.log(props.title +" has been successfully added");
+  emit("addToFav", props.title);
+}
+
+
 </script>
 
 <style scoped>
 
 h2 {
-  color: darkred;
+  color: darkblue;
 }
 
 .card {
-  border: 1px solid darkred;
+  border: 1px solid darkblue;
   width: 50%;
   margin: 1rem auto;
-
   display: flex;
 }
 
 .card img{
   width:25%;
   margin: 1rem;
+}
+
+button{
+  height: 2rem;
 }
 
 </style>

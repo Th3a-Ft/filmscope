@@ -1,6 +1,7 @@
 <template>
   <!-- v-model : liaison bidirectionnelle (two-way binding) -->
   <input v-model="searchQuery" placeholder="Rechercher un film..."/>
+  <button @click="$emit('resetSearch')">Reset search</button>
 
   <!-- Résultat de computed() — mis à jour automatiquement -->
   <div v-if="searchQuery">
@@ -14,15 +15,21 @@
     <!-- v-for : rendu de liste — :key OBLIGATOIRE -->
     <div v-for="film in filteredFilms" :key="film.id">
 
-      <!-- v-bind (:) : lier une expression JS à un attribut HTML -->
-      <img :src="film.poster" :alt="film.title"/>
-
+      <FilmCard
+        :title="film.title"
+        :url_img="film.poster"
+        :rating="film.rating"
+        :year="film.year"
+      />
     </div>
+
+    <hr>
   </div>
 </template>
 
 <script setup>
 import {ref, computed} from 'vue'
+import FilmCard from "@/components/FilmCard.vue";
 
 // ref() : valeur primitive réactive
 // Accès dans <script> : .value obligatoire
@@ -46,11 +53,16 @@ const filteredFilms = computed(() => {
   )
 })
 
-// Getter en lecture seule par défaut
-// Setter possible avec { get, set } — avancé
+const resetSearch = defineEmits()
+
 </script>
 
 
 <style scoped>
+
+hr {
+  color:darkblue;
+  width: 75%;
+}
 
 </style>

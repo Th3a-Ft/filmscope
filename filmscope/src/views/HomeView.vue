@@ -1,12 +1,11 @@
 <template>
   <FilmCard
-    v-for="movie in allFilms" key="movie.id"
+    v-for="movie in allFilms" :key="movie.id"
 
     :title="movie.title"
     :rating="movie.rating"
     :year="movie.year"
     :url_img="movie.poster"
-
   />
 
 </template>
