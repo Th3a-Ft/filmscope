@@ -1,11 +1,15 @@
 <template>
   <div class="card">
-    <img :src="url_img" :alt="title"/>
+    <img
+      :src="url_img"
+      :alt="title"/>
     <div>
       <h2>{{ title }}</h2>
       <p>{{ year }}</p>
       <p>{{ rating }}</p>
       <button @click="toggleFav">{{ fav ? 'Remove from fav' : 'Add to fav' }}</button>
+      <br>
+      <router-link :to="`/movie-detail/${id}`">More</router-link>
 
     </div>
   </div>
@@ -13,6 +17,10 @@
 
 <script setup>
 const props = defineProps({
+  id:{
+    type: Number,
+    required: true
+  },
   title:{
     type: String,
     required: true

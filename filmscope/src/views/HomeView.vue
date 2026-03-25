@@ -30,6 +30,7 @@
   <FilmCard
     v-for="movie in allFilms" :key="movie.id"
 
+    :id="movie.id"
     :title="movie.title"
     :rating="movie.rating"
     :year="movie.year"
