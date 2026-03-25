@@ -1,19 +1,19 @@
 <template>
   <header class="film-app">
     <h1>{{ titre }}</h1>
-    <router-link to="/">Home</router-link>
-    <router-link to="/fav">Fav movies</router-link>
-<!--  <SearchBar />-->
+    <nav>
+      <router-link to="/">Home</router-link>
+      <router-link to="/fav">Fav movies</router-link>
+    </nav>
   </header>
 
-  <RouterView />
-
+  <RouterView/>
 
 
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import {ref} from 'vue'
 import SearchBar from "@/components/SearchBar.vue";
 
 const titre = ref('FilmScope')
@@ -23,5 +23,13 @@ const titre = ref('FilmScope')
 <style scoped>
 .film-app {
   font-family: Arial, sans-serif;
+}
+
+nav {
+  text-align: center;
+}
+
+nav a {
+  padding: 1rem;
 }
 </style>

@@ -10,10 +10,6 @@
 </template>
 
 <script setup>
-import {ref} from 'vue'
-
-const searchQuery = ref()
-
 const props = defineProps({
   modelValue:{
     type: String,

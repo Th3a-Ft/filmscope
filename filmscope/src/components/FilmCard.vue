@@ -5,7 +5,7 @@
       <h2>{{ title }}</h2>
       <p>{{ year }}</p>
       <p>{{ rating }}</p>
-      <button @click="addToFavorite">Add to fav</button>
+      <button @click="toggleFav">{{ fav ? 'Remove from fav' : 'Add to fav' }}</button>
 
     </div>
   </div>
@@ -13,16 +13,32 @@
 
 <script setup>
 const props = defineProps({
-  title: {type: String, required: true},
-  year: {type: Number, required: true},
-  rating: {type: Number, required: true},
-  url_img: {type: String, required: true},
+  title:{
+    type: String,
+    required: true
+  },
+  year: {
+    type: Number,
+    required: true
+  },
+  rating: {
+    type: Number,
+    required: true
+  },
+  url_img: {
+    type: String,
+    required: true
+  },
+  fav:{
+    type: Boolean,
+    required: true
+  }
 })
 
 const emit=defineEmits(["addToFav"]);
 
-function addToFavorite() {
-  console.log(props.title +" has been successfully added");
+function toggleFav() {
+  console.log(props.title +" has been successfully added to your favorite");
   emit("addToFav", props.title);
 }
 
