@@ -3,7 +3,7 @@
     <h1>{{ titre }}</h1>
     <router-link to="/">Home</router-link>
     <router-link to="/fav">Fav movies</router-link>
-  <SearchBar />
+<!--  <SearchBar />-->
   </header>
 
   <RouterView />
