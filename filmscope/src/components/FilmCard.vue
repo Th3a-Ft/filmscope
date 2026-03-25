@@ -1,53 +1,36 @@
 <template>
   <div class="card">
     <img
-      :src="url_img"
-      :alt="title"/>
+      :src="movie.poster"
+      :alt="movie.title"/>
     <div>
-      <h2>{{ title }}</h2>
-      <p>{{ year }}</p>
-      <p>{{ rating }}</p>
-      <button @click="toggleFav">{{ fav ? 'Remove from fav' : 'Add to fav' }}</button>
+      <h2>{{ movie.title }}</h2>
+      <p>{{ movie.year }}</p>
+      <p>{{ movie.rating }}</p>
+      <button @click="toggleFav(movie)">{{ store.isFavorite(movie.id) ? 'Remove from fav' : 'Add to fav' }}</button>
       <br>
-      <router-link :to="`/movie-detail/${id}`">More</router-link>
+      <router-link :to="`/movie-detail/${movie.id}`">More</router-link>
 
     </div>
   </div>
 </template>
 
 <script setup>
+import {userFavoriteStore} from "@/stores/favoriteStore.js";
+
 const props = defineProps({
-  id:{
-    type: Number,
-    required: true
-  },
-  title:{
-    type: String,
-    required: true
-  },
-  year: {
-    type: Number,
-    required: true
-  },
-  rating: {
-    type: Number,
-    required: true
-  },
-  url_img: {
-    type: String,
-    required: true
-  },
-  fav:{
-    type: Boolean,
+  movie:{
+    type: Object,
     required: true
   }
 })
 
 const emit=defineEmits(["addToFav"]);
+const store = userFavoriteStore();
 
-function toggleFav() {
-  console.log(props.title +" has been successfully added to your favorite");
-  emit("addToFav", props.title);
+function toggleFav(film) {
+  store.handleFavorite(film)
+  // emit("addToFav", props.title);
 }
 
 
