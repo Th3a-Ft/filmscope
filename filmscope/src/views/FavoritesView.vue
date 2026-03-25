@@ -10,7 +10,6 @@
     v-for="movie in favMovies" :key="movie.id"
 
     :movie="movie"
-
   />
   </div>
 
