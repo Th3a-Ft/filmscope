@@ -33,7 +33,6 @@ import FilmCard from "@/components/FilmCard.vue";
 import SearchBar from "@/components/SearchBar.vue";
 import {userFavoriteStore} from "@/stores/favoriteStore.js";
 import {getPopularFilms} from "@/services/tmdbService.js";
-import {logTree} from "vue-router/dist/options-C2ZrRwqO.cjs";
 
 //stocke les résultats de l'API
 const popularFilms=ref([])
