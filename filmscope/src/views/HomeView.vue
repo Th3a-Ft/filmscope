@@ -21,19 +21,27 @@
 
   </div>
 
-  <FilmCard
-    v-for="movie in allFilms" :key="movie.id"
+  <p v-if="isLoading">Chargement...</p>
+  <p v-if="error" class="error">{{ error.message }}</p>
 
-    :movie="movie" />
-  />
+  <FilmCard
+    v-for="movie in popularFilms" :key="movie.id"
+    :movie="movie"
+    />
 
 </template>
 
 <script setup>
-import {computed, ref} from 'vue'
+import {computed, onMounted, ref} from 'vue'
 import FilmCard from "@/components/FilmCard.vue";
 import SearchBar from "@/components/SearchBar.vue";
 import {userFavoriteStore} from "@/stores/favoriteStore.js";
+import {getPopularFilms} from "@/services/tmdbService.js";
+
+//stocke les résultats de l'API
+const popularFilms=ref([])
+const isLoading=ref(false)
+const error=ref(null)
 
 const searchQuery = ref()
 const store = userFavoriteStore();
@@ -45,5 +53,19 @@ const filteredFilms = computed(() => {
     film.title.toLowerCase().includes(searchQuery.value.toLowerCase())
   )
 })
+
+const fetchPopularFilms = async () => {
+  isLoading.value = true;
+  error.value = null;
+  try {
+    popularFilms.value = await getPopularFilms();
+  } catch (e) {
+    error.value = e.message;
+  } finally {
+    isLoading.value = false;
+  }
+};
+
+onMounted(fetchPopularFilms);
 
 </script>

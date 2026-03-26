@@ -8,4 +8,19 @@ const api = axios.create({
   }
 })
 
-export default api;
+export async function getPopularFilms(page = 1) {
+  const { data } = await api.get('/movie/popular', { params: { page } })
+  return data.results
+}
+
+export async function searchFilms(query) {
+  if (!query.trim()) return []
+  const { data } = await api.get('/search/movie', { params: { query } })
+  return data.results
+}
+
+export async function getFilmDetail(id) {
+  const { data } = await api.get(`/movie/${id}`)
+  return data
+}
+

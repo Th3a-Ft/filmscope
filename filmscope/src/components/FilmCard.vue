@@ -1,13 +1,15 @@
 <template>
   <div class="card">
     <img
-      :src="movie.poster"
+      :src="imgTMDB + movie.poster_path"
       :alt="movie.title"/>
     <div>
       <h2>{{ movie.title }}</h2>
       <p>{{ movie.year }}</p>
       <p>{{ movie.rating }}</p>
-      <button @click="toggleFav(movie)">{{ store.isFavorite(movie.id) ? 'Remove from fav' : 'Add to fav' }}</button>
+      <button @click="toggleFav(movie)">
+        {{ store.isFavorite(movie.id) ? 'Remove from fav' : 'Add to fav' }}
+      </button>
       <br>
       <router-link :to="`/movie-detail/${movie.id}`">More</router-link>
 
@@ -18,20 +20,23 @@
 <script setup>
 import {userFavoriteStore} from "@/stores/favoriteStore.js";
 
+const imgTMDB = import.meta.env.VITE_TMDB_IMAGE_URL
+
 const props = defineProps({
-  movie:{
+  movie: {
     type: Object,
     required: true
   }
 })
 
-const emit=defineEmits(["addToFav"]);
+const emit = defineEmits(["addToFav"]);
 const store = userFavoriteStore();
 
 function toggleFav(film) {
   store.handleFavorite(film)
   // emit("addToFav", props.title);
 }
+
 
 
 </script>
@@ -49,12 +54,12 @@ h2 {
   display: flex;
 }
 
-.card img{
-  width:25%;
+.card img {
+  width: 25%;
   margin: 1rem;
 }
 
-button{
+button {
   height: 2rem;
 }
 

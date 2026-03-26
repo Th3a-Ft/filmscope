@@ -1,13 +1,14 @@
 <template>
   <div class="card">
     <img
-      :src="selectedMovie.poster" :alt="selectedMovie.title">
-    <div v-if="selectedMovie">
-      <h3>{{selectedMovie.title}}</h3>
-      <p>Release year: {{selectedMovie.year}}</p>
-      <p>Rating: {{selectedMovie.rating}}</p>
+      :src="imgTMDB + detailFilm.poster_path"
+      :alt="detailFilm.title"/>
+      <h3>{{detailFilm.title}}</h3>
+      <p>Résumé: {{detailFilm.overview}}</p>
+    <ul v-for="genre in detailFilm.genres" :key="genre.id">
+      <li>{{genre.name}}</li>
+    </ul>
 
-    </div>
   </div>
 
 
@@ -16,24 +17,36 @@
 <script setup>
 
 import {useRoute} from "vue-router";
-import {computed, ref} from "vue";
+import {computed, onMounted, ref} from "vue";
 import {userFavoriteStore} from "@/stores/favoriteStore.js";
+import {getFilmDetail, getPopularFilms} from "@/services/tmdbService.js";
 
 const route = useRoute()
 const store = userFavoriteStore();
-
-// const allFilms = ref([
-//   {id: 1, title: 'Dune', year: 2021, rating: 7.8, poster : 'https://static.posters.cz/image/750/122815.jpg', fav:true},
-//   {id: 2, title: 'Oppenheimer', year: 2023, rating: 8.3, poster :'https://m.media-amazon.com/images/I/71xDtUSyAKL._AC_UF1000,1000_QL80_.jpg', fav:false},
-//   {id: 3, title: 'Interstellar', year: 2014, rating: 8.6, poster : 'https://m.media-amazon.com/images/I/71cy9EKPKrL.jpg',fav:false},
-//   {id: 4, title: 'The Batman', year: 2022, rating: 7.8, poster:'https://static.posters.cz/image/750/124463.jpg',fav:false},
-// ])
-
 const allFilms = store.allFilms
+const imgTMDB = import.meta.env.VITE_TMDB_IMAGE_URL
+
+const detailFilm=ref([])
+const isLoading=ref(false)
+const error=ref(null)
 
 const selectedMovie = computed(()=>{
   return allFilms.find(movie => movie.id === Number(route.params.movieId))
 })
+
+const fetchDetailFilm = async (id) => {
+  isLoading.value = true;
+  error.value = null;
+  try {
+    detailFilm.value = await getFilmDetail(route.params.movieId);
+  } catch (e) {
+    error.value = e.message;
+  } finally {
+    isLoading.value = false;
+  }
+};
+
+onMounted(fetchDetailFilm);
 
 
 </script>
