@@ -19,14 +19,8 @@
 
 <script setup>
 import {userFavoriteStore} from "@/stores/favoriteStore.js";
-import {onMounted, ref} from "vue";
-import {getFilmDetail} from "@/services/tmdbService.js";
 
 const imgTMDB = import.meta.env.VITE_TMDB_IMAGE_URL
-
-const poster = ref();
-const isLoading = ref(false)
-const error = ref(null)
 
 const props = defineProps({
   movie: {
@@ -43,20 +37,6 @@ function toggleFav(film) {
   // emit("addToFav", props.title);
 }
 
-async function fetchPoster(movie) {
-  isLoading.value = true
-  error.value = null
-  try {
-    poster.value = await getFilmDetail(movie.id)
-  } catch (e) {
-    error.value = e
-  } finally {
-    isLoading.value = false
-  }
-
-}
-
-onMounted(fetchPoster(props.movie))
 
 
 </script>

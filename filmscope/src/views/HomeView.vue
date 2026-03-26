@@ -20,6 +20,10 @@
         </div>
 
   </div>
+
+  <p v-if="isLoading">Chargement...</p>
+  <p v-if="error" class="error">{{ error.message }}</p>
+
   <FilmCard
     v-for="movie in popularFilms" :key="movie.id"
     :movie="movie"
@@ -55,7 +59,6 @@ const fetchPopularFilms = async () => {
   error.value = null;
   try {
     popularFilms.value = await getPopularFilms();
-    console.log("gyfg"+popularFilms.value)
   } catch (e) {
     error.value = e.message;
   } finally {
